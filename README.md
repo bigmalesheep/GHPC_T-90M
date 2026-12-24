@@ -1,19 +1,17 @@
 # T-90M for Gunner, HEAT, PC!
 
-![](media/t90m-exterior.jpg)
+**[Download v1.1.1](https://github.com/bigmalesheep/GHPC_T-90M/releases/download/v1.1.1/T90M-1.1.1.zip)** · [Release notes](https://github.com/bigmalesheep/GHPC_T-90M/releases/tag/v1.1.1) · Tested on GHPC 20261222 with MelonLoader 0.7.3
 
-Adds the T-90M to GHPC with day and thermal sights, a commander's panoramic sight, a Kord remote weapon station, and custom armor and internal components. You can spot targets from the commander station, pass them to the gunner or take control of the main gun yourself. Hits and damaged components appear in GHPC's after-action review (AAR).
+![](media/t90m-winter.png)
 
-Version 1.0.4 · GHPC 20261014.1 · MelonLoader 0.7.3 recommended.
+As the T-90M's commander, you can use the panoramic sight to pass a target to the gunner, take over the main gun, or fire the 12.7 mm Kord. Both the gunner and commander can track targets automatically. After the mission, step through each shot in GHPC's after-action review (AAR) to see what it hit.
 
-[Features](#features) · [Installation](#installation) · [Configuration](#configuration) · [Controls](#controls) · [Ammunition](#ammunition) · [Known limitations](#known-limitations) · [Measured performance](#measured-performance) · [Credits](#credits)
+[Installation](#installation) · [Controls](#controls) · [Tracking](#automatic-tracking) · [Features](#features) · [Configuration](#configuration) · [Ammunition](#ammunition) · [Limitations](#known-limitations) · [Performance](#measured-performance) · [Credits](#credits)
 
-## What's new in 1.0.4
+## What's new in 1.1.1
 
-- Reduced CPU work during automatic tracking, particularly while searching for a lost target.
-- Updated tracking controls to follow the manual: zooming out releases the track; zooming in keeps it. Commander 4× acquisition is available in observation/RWS mode.
-- Corrected manual lead compensation while driving sideways and fixed the initial ammunition selection and HUD for custom loadouts.
-- Fixed a startup error caused by invalid commander key bindings, along with shutdown and detached-turret cleanup errors.
+- Snow now covers the hull and turret in winter missions.
+- Fixed an error that could occur when closing the game window during a mission.
 
 ## Features
 
@@ -90,25 +88,33 @@ The thermal channel has 2×, 4×, and 12× optical magnification, with an additi
 
 ### Automatic tracking
 
-Automatic tracking follows a selected area of the sight image. It works in the gunner thermal sight and in both commander channels. TV tracking uses the TV image; thermal tracking uses the thermal image. The tracker never reads the target vehicle's position or velocity from the game. You still choose the target, range it, and fire.
+Aim at a distinct part of the target. When four bars appear around the aiming point, press **X** to start tracking. Press **X** again to release the track. You still need to range the target and fire.
 
-The gunner can acquire in the narrow thermal view or its electronic enlargement. In observation/RWS mode, the commander can acquire at 4× or 12×, plus 20× in thermal. Main-gun override requires 12×, or 20× in thermal.
+The tracker follows details in the sight image without reading the target's position or velocity from the game. You can start a track at the following magnifications.
 
-Zooming in within the same sight keeps the selected track while the tracker checks the new image. Zooming out, including reducing electronic enlargement, releases it. Press X to designate again at an allowed magnification. Switching between TV and thermal also releases the track.
+| Station | TV | Thermal |
+| --- | --- | --- |
+| Gunner | Unavailable | Narrow view or 2× electronic enlargement |
+| Commander, observation or Kord | 4× or 12× | 4×, 12× or 20× |
+| Commander, main-gun override | 12× | 12× or 20× |
+
+Zooming in keeps the track while the tracker checks the new image. Zooming out, even by one electronic zoom step, releases it. Switching between TV and thermal also releases the track.
 
 #### Reading the tracking indicator
 
 ![](media/tracking-states.svg)
 
-- Ready to lock: four side bars with open corners. Aim at the target and press X. This shape stays on screen while the tracker confirms the lock.
-- Locked: four L-shaped corners. The tracker is following the selected image detail.
-- Coasting: a closed box. The tracker has lost a reliable image match and is predicting motion while trying to find it again. It releases the track if five seconds pass without a reliable match.
+- Four bars with open corners mean the tracker is **ready**. They stay on screen while it confirms the lock.
+- Four L-shaped corners mean the tracker is **locked** onto the selected detail.
+- A closed box means the tracker is **coasting**. It follows the target's predicted motion and releases the track if it can't find a match within five seconds.
 
-The shapes are enlarged here. They appear black in black-hot thermal mode and white otherwise. "Ready" only means there is enough image detail to try a lock; the tracker does not identify vehicles or distinguish friend from foe.
+In thermal sights, the box adjusts to the target's apparent width and height. If a tank turns from broadside to face you, the box can narrow. While coasting, it keeps its last size.
+
+The indicators are shown enlarged here. They appear black in black-hot mode and white otherwise. The ready indicator means the image has enough detail to try a lock. The tracker cannot identify vehicles or tell friend from foe.
 
 ### Armor and damage review
 
-The armor, ERA, crew, and ammunition stowage use GHPC's damage system and appear in AAR. The gunner and commander have separate fire-control computers that can be damaged independently, as can the sight heads and traverse and elevation drives.
+Select a shot in AAR to see the armor damage and ammunition stowage at the time of that shot. You can also inspect the crew, explosive reactive armor (ERA), and internal components. The gunner's and commander's fire-control computers can take damage independently, as can the sight heads and the traverse and elevation drives.
 
 ![](media/aar-internals.jpg)
 
@@ -126,12 +132,14 @@ The 3D17 smoke grenades quickly form a dense screen that obscures day and therma
 
 ### Exterior details
 
-![](media/turret-detail.jpg)
+![](media/t90m-exterior.jpg)
 
 The exterior includes animated running gear and a working case-ejection hatch. Cosmetic equipment varies between vehicles.
 
 <details>
-<summary>Exterior equipment variation</summary>
+<summary>Turret detail and roof cage</summary>
+
+![](media/turret-detail.jpg)
 
 ![](media/exterior-cage.jpg)
 
@@ -145,13 +153,13 @@ You need Gunner, HEAT, PC! and MelonLoader installed to use this mod.
 
 | Component | Supported configuration |
 | --- | --- |
-| Last tested game | GHPC 20261014.1 |
+| Last tested game | GHPC 20261222 |
 | Platform | Windows x64, Direct3D 11 |
-| Mod loader | 0.6.1 or newer; [0.7.3 recommended](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3) |
+| Mod loader | MelonLoader 0.6.1 or newer ([0.7.3 recommended](https://github.com/LavaGang/MelonLoader/releases/tag/v0.7.3)) |
 
-Other game builds can run the mod, with a warning in `MelonLoader/Latest.log`. MelonLoader versions below 0.6.1 show an update notice and stop loading the mod. This release was checked on MelonLoader 0.7.3; earlier builds were also tested on 0.6.1 and 0.7.2. Other builds above the minimum can run it subject to the same startup checks and are marked as untested in the log.
+We tested v1.1.1 with MelonLoader 0.7.3. Earlier releases also ran on 0.6.1 and 0.7.2. Versions below 0.6.1 prompt you to update and stop loading the mod.
 
-At startup, the mod checks the files it needs, where assemblies were loaded from, and the game code and assets it uses. These checks cannot catch every possible incompatibility, so some game updates may still need a mod update.
+If your game build differs from the one above, the mod logs a warning in `MelonLoader/Latest.log` and checks the game files, code, and assets it needs. Some game updates may still require a mod update.
 
 ### Test PC
 
@@ -159,14 +167,14 @@ Development testing uses an AMD Ryzen 7 9800X3D, an NVIDIA GeForce RTX 5080, and
 
 ## Installation
 
-These instructions are for the complete mod package containing the files below. GitHub's Source code download cannot be installed as a mod.
+Download [T90M-1.1.1.zip](https://github.com/bigmalesheep/GHPC_T-90M/releases/download/v1.1.1/T90M-1.1.1.zip) from the release page. GitHub's **Source code** archives don't contain the playable mod.
 
-1. Install a supported MelonLoader version for GHPC, then close the game.
-2. Extract the mod package. Copy its Mods folder into the folder containing GHPC.exe, normally the game's Bin folder.
-3. Merge with the existing Mods folder and replace matching T-90M files. Keep your other mods and personal settings.
+1. Install MelonLoader for GHPC and close the game.
+2. Extract the ZIP and copy its `Mods` folder into the folder containing `GHPC.exe`, usually `Bin`.
+3. Merge the folders and replace matching T-90M files. Keep your other mods and personal settings.
 4. Start GHPC and select T-90M in mission vehicle customization.
 
-Check that the files are in these locations:
+Your installation should look like this.
 
 ```text
 Bin/
@@ -182,7 +190,7 @@ Bin/
 
 ### Updating
 
-Close the game and copy the new package's Mods folder over the existing installation. Keep your `Mods/T90MData/config.json` and `UserData/T90M` settings. The mod adds missing settings automatically and creates a default config on first launch.
+Close GHPC and copy the new `Mods` folder over the existing one. Keep `Mods/T90MData/config.json` and `UserData/T90M`. On the next launch, the mod adds any missing settings and preserves your existing values.
 
 ### Removing the mod
 
@@ -190,15 +198,15 @@ Close the game and remove only `Mods/T90MMod.dll` and `Mods/T90MData`. Back up `
 
 ## Configuration
 
-The mod creates `Mods/T90MData/config.json` on first launch. When updating, keep your existing file: missing settings are added automatically, and your values are preserved. Close GHPC before editing the file.
+Launch GHPC once to create `Mods/T90MData/config.json`. Close the game before editing it.
 
 You can change key bindings, enable or disable individual features, turn off the thermal refresh limit, and set the ammunition carried in each location. Restart GHPC after saving your changes.
 
-For a custom tracking shortcut, set `VideoTrackingKey` to an unused keyboard key such as `F7`. `VideoTrackingModifier` accepts `None`, `LeftControl`, `RightControl`, `LeftAlt`, `RightAlt`, `LeftShift`, `RightShift` or `CapsLock`. Hold the modifier while pressing the tracking key; CapsLock uses the held key, not its on/off state.
+`VideoTrackingKey` defaults to `X` and `VideoTrackingModifier` defaults to `None`. To use a different shortcut, choose an unused keyboard key and an optional modifier. Available modifiers are `LeftControl`, `RightControl`, `LeftAlt`, `RightAlt`, `LeftShift`, `RightShift` and `CapsLock`. Hold the modifier while pressing the tracking key. For CapsLock, hold the key down regardless of the lock light.
 
 Tracking keys must be named keyboard keys. Mouse and joystick buttons, numeric key codes, modifier keys on their own, Escape, Space, Pause, Tab, F1 through F4, F9, F11, F12 and OS/menu keys are reserved. E requires a modifier so normal laser ranging remains available. Avoid conflicts with other T-90M controls, GHPC and other mods. Invalid or reserved bindings fall back to X for that session; if X is also assigned to another T-90M control, the tracking shortcut is disabled. The log explains the fallback, and your saved values remain unchanged.
 
-`EnablePkpWideTracking` allows commander 4× acquisition in observation/RWS mode. It defaults to `true` in 1.0.4, but updates preserve an existing `false`. Set it to `true` if you want to use 4× tracking. This does not enable tracking in the gunner wide view or at low magnification during main-gun override.
+`EnablePkpWideTracking` defaults to `true`. If you upgraded from an older version and can't start a track at 4× in commander observation or Kord mode, check whether your config still has it set to `false`. This setting affects only those two modes.
 
 For commander designation and override, use `EnableCommanderDesignation` and `EnableCommanderOverride` to disable the features. Invalid `CommanderDesignationKey` or `CommanderOverrideKey` values fall back to middle mouse or V for that session, with a log warning.
 
@@ -256,7 +264,9 @@ Copy all files from the same mod package again. Mixing a new DLL with older data
 
 ### Tracking or commander control does not engage
 
-Check the active sight, magnification, crew, stabilizers, and damage state. Close menus and return to the live vehicle view.
+Check the active sight, [magnification](#automatic-tracking), crew, stabilizers, and damage state. Close menus and return to the live vehicle view.
+
+If the four bars appear but **X** does nothing, check `VideoTrackingKey` and `VideoTrackingModifier` in [your config](#configuration). For example, if you have `X` and `LeftControl`, hold **Left Ctrl** and press **X**.
 
 For a bug report, include your game, MelonLoader and mod versions, the mission, other installed mods, and what you did before the problem occurred. A screenshot or short recording helps. Attach the log, but check it first for personal file paths or anything else you do not want to share.
 
